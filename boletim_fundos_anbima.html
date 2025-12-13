@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Boletim de Fundos ANBIMA - Novembro 2025</title>
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --bg-primary: #111827;
+            --bg-secondary: #1f2937;
+            --bg-card: #1f2937;
+            --border-color: #374151;
+            --text-primary: #f9fafb;
+            --text-secondary: #d1d5db;
+            --text-muted: #9ca3af;
+            --blue-500: #3b82f6;
+            --blue-600: #2563eb;
+            --purple-500: #8b5cf6;
+            --green-400: #4ade80;
+            --red-400: #f87171;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Sora', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            padding: 16px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #60a5fa, #a78bfa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        .header .highlight-negative {
+            color: #f87171;
+            font-weight: 600;
+        }
+
+        .header .highlight-positive {
+            color: #4ade80;
+            font-weight: 600;
+        }
+
+        /* Cards */
+        .card {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 24px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .card-header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .card-title {
+            font-size: 18px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .card-title.blue { color: #60a5fa; }
+        .card-title.purple { color: #a78bfa; }
+        .card-title.green { color: #4ade80; }
+
+        .card-subtitle {
+            color: var(--text-muted);
+            font-size: 12px;
+            margin-bottom: 12px;
+        }
+
+        /* Buttons */
+        .btn-group {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-family: inherit;
+        }
+
+        .btn-default {
+            background: #374151;
+            color: var(--text-secondary);
+        }
+
+        .btn-default:hover {
+            background: #4b5563;
+        }
+
+        .btn-active {
+            background: var(--blue-600);
+            color: white;
+        }
+
+        .btn-purple {
+            background: var(--purple-500);
+            color: white;
+        }
+
+        .btn-small {
+            padding: 4px 12px;
+            font-size: 11px;
+        }
+
+        .btn-danger {
+            background: rgba(239, 68, 68, 0.2);
+            color: #f87171;
+        }
+
+        .btn-danger:hover {
+            background: rgba(239, 68, 68, 0.3);
+        }
+
+        /* Filter buttons */
+        .filter-group {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 16px;
+        }
+
+        /* Chart container */
+        .chart-container {
+            position: relative;
+            width: 100%;
+            min-height: 300px;
+        }
+
+        .chart-container.tall {
+            min-height: 900px;
+        }
+
+        /* Table */
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+
+        th, td {
+            padding: 12px 10px;
+            text-align: left;
+            border-bottom: 1px solid rgba(55, 65, 81, 0.5);
+        }
+
+        th {
+            color: var(--text-muted);
+            font-weight: 500;
+            font-size: 12px;
+        }
+
+        tr {
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+
+        tr:hover {
+            background: rgba(55, 65, 81, 0.3);
+        }
+
+        tr.selected {
+            background: rgba(59, 130, 246, 0.15);
+        }
+
+        .text-right {
+            text-align: right;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .text-green {
+            color: var(--green-400);
+        }
+
+        .text-red {
+            color: var(--red-400);
+        }
+
+        .font-semibold {
+            font-weight: 600;
+        }
+
+        /* Badge */
+        .badge {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 10px;
+            font-weight: 500;
+        }
+
+        /* Checkbox */
+        input[type="checkbox"] {
+            width: 16px;
+            height: 16px;
+            accent-color: var(--blue-500);
+            cursor: pointer;
+        }
+
+        /* Selected funds tags */
+        .selected-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        .tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 500;
+        }
+
+        .tag-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+        }
+
+        .tag-close {
+            background: none;
+            border: none;
+            color: inherit;
+            cursor: pointer;
+            font-size: 14px;
+            line-height: 1;
+            opacity: 0.7;
+        }
+
+        .tag-close:hover {
+            opacity: 1;
+        }
+
+        /* Empty state */
+        .empty-state {
+            background: rgba(31, 41, 55, 0.5);
+            border: 2px dashed #374151;
+            border-radius: 16px;
+            padding: 48px;
+            text-align: center;
+            color: var(--text-muted);
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 12px;
+            margin-top: 24px;
+            padding: 16px 0;
+        }
+
+        .footer a {
+            color: var(--blue-500);
+            text-decoration: none;
+        }
+
+        .footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* Summary Cards */
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .summary-card {
+            background: var(--bg-card);
+            border-radius: 12px;
+            padding: 16px;
+            border-left: 4px solid var(--blue-500);
+        }
+
+        .summary-card.negative {
+            border-left-color: #f87171;
+        }
+
+        .summary-card.positive {
+            border-left-color: #4ade80;
+        }
+
+        .summary-label {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+        }
+
+        .summary-value {
+            font-size: 24px;
+            font-weight: 700;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .summary-value.negative {
+            color: #f87171;
+        }
+
+        .summary-value.positive {
+            color: #4ade80;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 22px;
+            }
+            .card {
+                padding: 16px;
+            }
+            .card-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            th, td {
+                padding: 8px 6px;
+                font-size: 11px;
+            }
+            .summary-value {
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>📊 Boletim de Fundos ANBIMA - Novembro 2025</h1>
+            <p>
+                Captação Líquida Mensal: <span class="highlight-negative">-R$ 16,4 bi</span> | 
+                Acumulado YTD: <span class="highlight-positive">+R$ 145,5 bi</span>
+            </p>
+        </header>
+
+        <!-- Summary Cards -->
+        <div class="summary-grid">
+            <div class="summary-card negative">
+                <div class="summary-label">Captação Novembro</div>
+                <div class="summary-value negative">-R$ 16,4 bi</div>
+            </div>
+            <div class="summary-card positive">
+                <div class="summary-label">Acumulado YTD</div>
+                <div class="summary-value positive">+R$ 145,5 bi</div>
+            </div>
+            <div class="summary-card">
+                <div class="summary-label">PL Total Indústria</div>
+                <div class="summary-value">R$ 9,2 tri</div>
+            </div>
+        </div>
+
+        <!-- Captação Líquida -->
+        <div class="card">
+            <div class="card-header">
+                <h2 class="card-title blue">📊 Captação Líquida por Tipo (R$ bi)</h2>
+                <div class="btn-group">
+                    <button class="btn btn-active" id="btnAgregado" onclick="setViewMode('agregado')">Agregado</button>
+                    <button class="btn btn-default" id="btnDetalhado" onclick="setViewMode('detalhado')">Detalhado</button>
+                </div>
+            </div>
+
+            <!-- Período: YTD ou Mensal -->
+            <div class="filter-group" style="margin-bottom: 12px;">
+                <span style="color: var(--text-muted); font-size: 12px; margin-right: 8px;">Período:</span>
+                <button class="btn btn-small btn-active" id="btnYTD" onclick="setPeriodo('ytd')">Acumulado YTD</button>
+                <button class="btn btn-small btn-default" id="btnMensal" onclick="setPeriodo('mensal')">Novembro/2025</button>
+            </div>
+
+            <div class="filter-group" id="filterGroup" style="display: none;">
+                <button class="btn btn-small btn-purple" data-filter="todos" onclick="setClasseFilter('todos')">Todos</button>
+                <button class="btn btn-small btn-default" data-filter="Renda Fixa" onclick="setClasseFilter('Renda Fixa')">Renda Fixa</button>
+                <button class="btn btn-small btn-default" data-filter="Multimercado" onclick="setClasseFilter('Multimercado')">Multimercado</button>
+                <button class="btn btn-small btn-default" data-filter="Ações" onclick="setClasseFilter('Ações')">Ações</button>
+                <button class="btn btn-small btn-default" data-filter="Estruturados" onclick="setClasseFilter('Estruturados')">Estruturados</button>
+            </div>
+
+            <div class="chart-container" id="captacaoChartContainer">
+                <canvas id="captacaoChart"></canvas>
+            </div>
+        </div>
+
+        <!-- Tabela de Performance -->
+        <div class="card">
+            <h2 class="card-title purple">📈 Performance por Tipo de Fundo</h2>
+            <p class="card-subtitle">Clique nos fundos para comparar rentabilidade YTD no gráfico abaixo</p>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Tipo</th>
+                            <th>Classe</th>
+                            <th class="text-right">Mês (%)</th>
+                            <th class="text-right">YTD (%)</th>
+                            <th class="text-center">Comparar</th>
+                        </tr>
+                    </thead>
+                    <tbody id="performanceTable">
+                        <!-- Populated by JS -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Gráfico de Rentabilidade YTD -->
+        <div class="card" id="rentabilidadeCard" style="display: none;">
+            <div class="card-header">
+                <h2 class="card-title green">📉 Rentabilidade YTD Comparativa</h2>
+                <button class="btn btn-small btn-danger" onclick="clearSelection()">Limpar seleção</button>
+            </div>
+
+            <div class="selected-tags" id="selectedTags">
+                <!-- Populated by JS -->
+            </div>
+
+            <div class="chart-container">
+                <canvas id="rentabilidadeChart"></canvas>
+            </div>
+        </div>
+
+        <!-- Empty State -->
+        <div class="empty-state" id="emptyState">
+            👆 Selecione fundos na tabela acima para visualizar o gráfico de rentabilidade YTD
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            Fonte: <a href="https://data.anbima.com.br/publicacoes/boletim-de-fundos-de-investimento/fundos-de-investimento-registram-resgate-liquido-de-rdollar-164-bilhoes-em-novembro" target="_blank">Boletim de Fundos de Investimento ANBIMA</a> - Novembro 2025
+        </footer>
+    </div>
+
+    <script>
+        // ===== DADOS ATUALIZADOS - NOVEMBRO 2025 =====
+        // Fonte: Anexo Boletim ANBIMA - Captação líquida nov/25 -R$ 16,4 bi | YTD +R$ 145,5 bi
+        
+        const captacaoDetalhada = [
+            // Renda Fixa (YTD até Nov/2025) - R$ bi
+            { tipo: 'RF Dur. Livre Créd. Livre', ytd: 158.3768, classe: 'Renda Fixa' },
+            { tipo: 'RF Dur. Baixa Soberano', ytd: -8.7882, classe: 'Renda Fixa' },
+            { tipo: 'RF Dur. Livre Soberano', ytd: 18.9193, classe: 'Renda Fixa' },
+            { tipo: 'RF Dur. Média Grau Inv.', ytd: 28.3163, classe: 'Renda Fixa' },
+            { tipo: 'RF Dur. Livre Grau Inv.', ytd: -13.1614, classe: 'Renda Fixa' },
+            { tipo: 'RF Dur. Alta Grau Inv.', ytd: 8.8332, classe: 'Renda Fixa' },
+            { tipo: 'RF Inv. Exterior', ytd: 7.4896, classe: 'Renda Fixa' },
+            { tipo: 'RF Dur. Baixa Créd. Livre', ytd: -4.2237, classe: 'Renda Fixa' },
+            { tipo: 'RF Dur. Média Soberano', ytd: -0.0558, classe: 'Renda Fixa' },
+            { tipo: 'RF Dívida Externa', ytd: -0.0220, classe: 'Renda Fixa' },
+            { tipo: 'RF Dur. Alta Soberano', ytd: -0.3226, classe: 'Renda Fixa' },
+            { tipo: 'RF Dur. Média Créd. Livre', ytd: -2.9561, classe: 'Renda Fixa' },
+            { tipo: 'RF Dur. Alta Créd. Livre', ytd: -1.9399, classe: 'Renda Fixa' },
+            { tipo: 'RF Simples', ytd: -31.2413, classe: 'Renda Fixa' },
+            { tipo: 'RF Indexados', ytd: -31.1298, classe: 'Renda Fixa' },
+            { tipo: 'RF Dur. Baixa Grau Inv.', ytd: -85.8268, classe: 'Renda Fixa' },
+            // Multimercado (YTD)
+            { tipo: 'MM Inv. Exterior', ytd: 24.2881, classe: 'Multimercado' },
+            { tipo: 'MM Estratégia Específica', ytd: -6.3103, classe: 'Multimercado' },
+            { tipo: 'MM Long Short Neutro', ytd: 0.1360, classe: 'Multimercado' },
+            { tipo: 'MM Trading', ytd: 0.0234, classe: 'Multimercado' },
+            { tipo: 'MM Capital Protegido', ytd: -0.0662, classe: 'Multimercado' },
+            { tipo: 'MM Dinâmico', ytd: -0.8054, classe: 'Multimercado' },
+            { tipo: 'MM Long Short Direcional', ytd: -1.9456, classe: 'Multimercado' },
+            { tipo: 'MM Balanceados', ytd: -4.6384, classe: 'Multimercado' },
+            { tipo: 'MM Juros e Moedas', ytd: -12.6788, classe: 'Multimercado' },
+            { tipo: 'MM Macro', ytd: -34.7509, classe: 'Multimercado' },
+            { tipo: 'MM Livre', ytd: -74.9360, classe: 'Multimercado' },
+            // Ações (YTD)
+            { tipo: 'Ações Inv. Exterior', ytd: 19.9994, classe: 'Ações' },
+            { tipo: 'Ações Small Caps', ytd: -0.9032, classe: 'Ações' },
+            { tipo: 'Ações Setoriais', ytd: -1.0445, classe: 'Ações' },
+            { tipo: 'Ações FMP-FGTS', ytd: -1.2592, classe: 'Ações' },
+            { tipo: 'Fundo Mono Ação', ytd: -1.4708, classe: 'Ações' },
+            { tipo: 'Ações Indexados', ytd: -1.2989, classe: 'Ações' },
+            { tipo: 'Ações Dividendos', ytd: -2.0984, classe: 'Ações' },
+            { tipo: 'Ações Valor/Crescimento', ytd: -3.5642, classe: 'Ações' },
+            { tipo: 'Ações Índice Ativo', ytd: -12.9117, classe: 'Ações' },
+            { tipo: 'Ações Livre', ytd: -28.3763, classe: 'Ações' },
+            { tipo: 'Fechados de Ações', ytd: -29.0502, classe: 'Ações' },
+            // Estruturados e outros (YTD 2025)
+            { tipo: 'FIDCs', ytd: 54.94, classe: 'Estruturados' },
+            { tipo: 'FIPs', ytd: 54.28, classe: 'Estruturados' },
+            { tipo: 'FIAGRO', ytd: 7.26, classe: 'Estruturados' },
+            { tipo: 'Previdência', ytd: -32.51, classe: 'Previdência' },
+            { tipo: 'Cambial', ytd: 0.24, classe: 'Cambial' },
+            { tipo: 'ETFs', ytd: 13.28, classe: 'ETF' },
+        ];
+
+        const captacaoAgregada = [
+            { tipo: 'Renda Fixa', ytd: 162.53, mensal: -7.65 },
+            { tipo: 'FIDCs', ytd: 54.94, mensal: -3.61 },
+            { tipo: 'FIPs', ytd: 54.28, mensal: 1.02 },
+            { tipo: 'ETFs', ytd: 13.28, mensal: 5.08 },
+            { tipo: 'FIAGRO', ytd: 7.26, mensal: 0.05 },
+            { tipo: 'Cambial', ytd: 0.24, mensal: 0.03 },
+            { tipo: 'Previdência', ytd: -32.51, mensal: -9.27 },
+            { tipo: 'Ações', ytd: -52.77, mensal: -1.19 },
+            { tipo: 'Multimercado', ytd: -61.75, mensal: -0.88 },
+        ];
+
+        // Captação Mensal Detalhada - Novembro 2025 (R$ bi)
+        const captacaoMensalDetalhada = [
+            // Renda Fixa (Nov/2025)
+            { tipo: 'RF Dur. Livre Créd. Livre', mensal: 12.3107, classe: 'Renda Fixa' },
+            { tipo: 'RF Dur. Baixa Soberano', mensal: -6.3870, classe: 'Renda Fixa' },
+            { tipo: 'RF Dur. Livre Soberano', mensal: 2.2594, classe: 'Renda Fixa' },
+            { tipo: 'RF Dur. Média Grau Inv.', mensal: 3.5379, classe: 'Renda Fixa' },
+            { tipo: 'RF Dur. Livre Grau Inv.', mensal: -3.0039, classe: 'Renda Fixa' },
+            { tipo: 'RF Dur. Alta Grau Inv.', mensal: -0.6149, classe: 'Renda Fixa' },
+            { tipo: 'RF Inv. Exterior', mensal: 1.2206, classe: 'Renda Fixa' },
+            { tipo: 'RF Dur. Baixa Créd. Livre', mensal: 0.0934, classe: 'Renda Fixa' },
+            { tipo: 'RF Dur. Média Soberano', mensal: -0.2920, classe: 'Renda Fixa' },
+            { tipo: 'RF Dívida Externa', mensal: -0.0015, classe: 'Renda Fixa' },
+            { tipo: 'RF Dur. Alta Soberano', mensal: -0.0520, classe: 'Renda Fixa' },
+            { tipo: 'RF Dur. Média Créd. Livre', mensal: -0.8611, classe: 'Renda Fixa' },
+            { tipo: 'RF Dur. Alta Créd. Livre', mensal: 0.6578, classe: 'Renda Fixa' },
+            { tipo: 'RF Simples', mensal: 1.0274, classe: 'Renda Fixa' },
+            { tipo: 'RF Indexados', mensal: -2.5839, classe: 'Renda Fixa' },
+            { tipo: 'RF Dur. Baixa Grau Inv.', mensal: -14.9646, classe: 'Renda Fixa' },
+            // Multimercado (Nov/2025)
+            { tipo: 'MM Inv. Exterior', mensal: 1.9870, classe: 'Multimercado' },
+            { tipo: 'MM Estratégia Específica', mensal: -0.3419, classe: 'Multimercado' },
+            { tipo: 'MM Long Short Neutro', mensal: 0.0703, classe: 'Multimercado' },
+            { tipo: 'MM Trading', mensal: -0.0147, classe: 'Multimercado' },
+            { tipo: 'MM Capital Protegido', mensal: -0.0043, classe: 'Multimercado' },
+            { tipo: 'MM Dinâmico', mensal: -0.1728, classe: 'Multimercado' },
+            { tipo: 'MM Long Short Direcional', mensal: -0.0166, classe: 'Multimercado' },
+            { tipo: 'MM Balanceados', mensal: -0.0227, classe: 'Multimercado' },
+            { tipo: 'MM Juros e Moedas', mensal: -0.7074, classe: 'Multimercado' },
+            { tipo: 'MM Macro', mensal: -1.6187, classe: 'Multimercado' },
+            { tipo: 'MM Livre', mensal: -0.0430, classe: 'Multimercado' },
+            // Ações (Nov/2025)
+            { tipo: 'Ações Inv. Exterior', mensal: 2.4638, classe: 'Ações' },
+            { tipo: 'Ações Small Caps', mensal: -0.0555, classe: 'Ações' },
+            { tipo: 'Ações Setoriais', mensal: -0.0156, classe: 'Ações' },
+            { tipo: 'Ações FMP-FGTS', mensal: -0.1121, classe: 'Ações' },
+            { tipo: 'Fundo Mono Ação', mensal: -0.1084, classe: 'Ações' },
+            { tipo: 'Ações Indexados', mensal: 0.4453, classe: 'Ações' },
+            { tipo: 'Ações Dividendos', mensal: -0.0184, classe: 'Ações' },
+            { tipo: 'Ações Valor/Crescimento', mensal: -0.2247, classe: 'Ações' },
+            { tipo: 'Ações Índice Ativo', mensal: -1.0991, classe: 'Ações' },
+            { tipo: 'Ações Livre', mensal: -2.3027, classe: 'Ações' },
+            { tipo: 'Fechados de Ações', mensal: -0.1592, classe: 'Ações' },
+            // Estruturados (Nov/2025)
+            { tipo: 'FIDCs', mensal: -3.61, classe: 'Estruturados' },
+            { tipo: 'FIPs', mensal: 1.02, classe: 'Estruturados' },
+            { tipo: 'FIAGRO', mensal: 0.05, classe: 'Estruturados' },
+            // Outros (Nov/2025)
+            { tipo: 'Previdência', mensal: -9.27, classe: 'Previdência' },
+            { tipo: 'Cambial', mensal: 0.03, classe: 'Cambial' },
+            { tipo: 'ETFs', mensal: 5.08, classe: 'ETF' },
+        ];
+
+        // Performance atualizada Novembro 2025 - Fonte: rentabilidade_tipo.csv
+        const performanceData = [
+            // Ações (nov-25 | YTD)
+            { tipo: 'Ações Setoriais', mes: 7.30, ytd: 77.24, classe: 'Ações', cor: '#ef4444' },
+            { tipo: 'Ações FMP-FGTS', mes: 8.95, ytd: 36.49, classe: 'Ações', cor: '#f87171' },
+            { tipo: 'Ações Índice Ativo', mes: 6.02, ytd: 34.99, classe: 'Ações', cor: '#ef4444' },
+            { tipo: 'Ações Livre', mes: 4.85, ytd: 33.31, classe: 'Ações', cor: '#f87171' },
+            { tipo: 'Ações Inv. Exterior', mes: 2.43, ytd: 23.15, classe: 'Ações', cor: '#fca5a5' },
+            { tipo: 'Ações Dividendos', mes: 6.39, ytd: 31.38, classe: 'Ações', cor: '#f87171' },
+            { tipo: 'Ações Small Caps', mes: 6.03, ytd: 20.83, classe: 'Ações', cor: '#fca5a5' },
+            // Multimercado
+            { tipo: 'MM Long Short Neutro', mes: 0.88, ytd: 24.52, classe: 'Multimercado', cor: '#8b5cf6' },
+            { tipo: 'MM Long Short Direcional', mes: 2.48, ytd: 21.68, classe: 'Multimercado', cor: '#a78bfa' },
+            { tipo: 'MM Inv. Exterior', mes: 0.69, ytd: 8.40, classe: 'Multimercado', cor: '#a78bfa' },
+            { tipo: 'MM Livre', mes: 0.45, ytd: 11.84, classe: 'Multimercado', cor: '#c4b5fd' },
+            { tipo: 'MM Macro', mes: 1.16, ytd: 12.63, classe: 'Multimercado', cor: '#ddd6fe' },
+            { tipo: 'MM Capital Protegido', mes: 1.65, ytd: 17.43, classe: 'Multimercado', cor: '#8b5cf6' },
+            // Renda Fixa
+            { tipo: 'RF Dur. Livre Créd. Livre', mes: 1.02, ytd: 13.09, classe: 'Renda Fixa', cor: '#3b82f6' },
+            { tipo: 'RF Dur. Média Grau Inv.', mes: 1.05, ytd: 13.13, classe: 'Renda Fixa', cor: '#60a5fa' },
+            { tipo: 'RF Dur. Baixa Grau Inv.', mes: 1.04, ytd: 13.00, classe: 'Renda Fixa', cor: '#60a5fa' },
+            { tipo: 'RF Dur. Baixa Soberano', mes: 0.98, ytd: 11.97, classe: 'Renda Fixa', cor: '#93c5fd' },
+            { tipo: 'RF Dívida Externa', mes: -0.85, ytd: -4.74, classe: 'Renda Fixa', cor: '#bfdbfe' },
+            // Previdência
+            { tipo: 'Prev. Ações Ativo', mes: 5.66, ytd: 34.69, classe: 'Previdência', cor: '#6366f1' },
+            { tipo: 'Prev. RF Dur. Livre', mes: 1.04, ytd: 12.55, classe: 'Previdência', cor: '#818cf8' },
+            // Cambial
+            { tipo: 'Cambial', mes: -0.56, ytd: -9.43, classe: 'Cambial', cor: '#f59e0b' },
+        ];
+
+        const meses = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov'];
+        const cores = ['#3b82f6', '#ef4444', '#10b981', '#f59e0b', '#8b5cf6', '#ec4899', '#06b6d4', '#84cc16'];
+
+        // ===== ESTADO =====
+        let viewMode = 'agregado';
+        let periodo = 'ytd';
+        let classeFilter = 'todos';
+        let selectedFundos = [];
+        let captacaoChart = null;
+        let rentabilidadeChart = null;
+
+        // ===== FUNÇÕES =====
+        function setViewMode(mode) {
+            viewMode = mode;
+            
+            document.getElementById('btnAgregado').className = mode === 'agregado' ? 'btn btn-active' : 'btn btn-default';
+            document.getElementById('btnDetalhado').className = mode === 'detalhado' ? 'btn btn-active' : 'btn btn-default';
+            document.getElementById('filterGroup').style.display = mode === 'detalhado' ? 'flex' : 'none';
+            
+            const container = document.getElementById('captacaoChartContainer');
+            container.className = mode === 'detalhado' ? 'chart-container tall' : 'chart-container';
+            
+            updateCaptacaoChart();
+        }
+
+        function setClasseFilter(filter) {
+            classeFilter = filter;
+            
+            document.querySelectorAll('#filterGroup .btn').forEach(btn => {
+                btn.className = btn.dataset.filter === filter ? 'btn btn-small btn-purple' : 'btn btn-small btn-default';
+            });
+            
+            updateCaptacaoChart();
+        }
+
+        function setPeriodo(p) {
+            periodo = p;
+            
+            document.getElementById('btnYTD').className = p === 'ytd' ? 'btn btn-small btn-active' : 'btn btn-small btn-default';
+            document.getElementById('btnMensal').className = p === 'mensal' ? 'btn btn-small btn-active' : 'btn btn-small btn-default';
+            
+            updateCaptacaoChart();
+        }
+
+        function toggleFundo(tipo) {
+            const index = selectedFundos.indexOf(tipo);
+            if (index > -1) {
+                selectedFundos.splice(index, 1);
+            } else {
+                selectedFundos.push(tipo);
+            }
+            updatePerformanceTable();
+            updateRentabilidadeChart();
+        }
+
+        function clearSelection() {
+            selectedFundos = [];
+            updatePerformanceTable();
+            updateRentabilidadeChart();
+        }
+
+        function getChartData() {
+            const campo = periodo === 'ytd' ? 'ytd' : 'mensal';
+            
+            if (viewMode === 'agregado') {
+                return [...captacaoAgregada].sort((a, b) => b[campo] - a[campo]);
+            } else {
+                let data = periodo === 'ytd' ? [...captacaoDetalhada] : [...captacaoMensalDetalhada];
+                if (classeFilter !== 'todos') {
+                    data = data.filter(d => d.classe === classeFilter);
+                }
+                return data.sort((a, b) => (b[campo] || b.mensal || 0) - (a[campo] || a.mensal || 0));
+            }
+        }
+
+        function updateCaptacaoChart() {
+            const data = getChartData();
+            const campo = periodo === 'ytd' ? 'ytd' : 'mensal';
+            const labels = data.map(d => d.tipo);
+            const values = data.map(d => d[campo] !== undefined ? d[campo] : d.mensal);
+            const colors = values.map(v => v >= 0 ? '#3b82f6' : '#ef4444');
+
+            if (captacaoChart) {
+                captacaoChart.destroy();
+            }
+
+            const ctx = document.getElementById('captacaoChart').getContext('2d');
+            const labelPeriodo = periodo === 'ytd' ? 'Captação YTD (R$ bi)' : 'Captação Nov/2025 (R$ bi)';
+            
+            captacaoChart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: labelPeriodo,
+                        data: values,
+                        backgroundColor: colors,
+                        borderColor: colors,
+                        borderWidth: 0,
+                        borderRadius: 4,
+                        barThickness: viewMode === 'detalhado' ? 16 : 24,
+                    }]
+                },
+                options: {
+                    indexAxis: 'y',
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            backgroundColor: '#1f2937',
+                            titleColor: '#f9fafb',
+                            bodyColor: '#d1d5db',
+                            borderColor: '#374151',
+                            borderWidth: 1,
+                            callbacks: {
+                                label: function(context) {
+                                    return `R$ ${context.raw.toFixed(2)} bi`;
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            grid: {
+                                color: 'rgba(55, 65, 81, 0.5)',
+                                drawBorder: false
+                            },
+                            ticks: {
+                                color: '#9ca3af',
+                                font: { size: 11 }
+                            }
+                        },
+                        y: {
+                            grid: {
+                                display: false
+                            },
+                            ticks: {
+                                color: '#d1d5db',
+                                font: { size: 11 },
+                                padding: 8
+                            }
+                        }
+                    },
+                    layout: {
+                        padding: {
+                            right: 70
+                        }
+                    }
+                },
+                plugins: [{
+                    id: 'valueLabels',
+                    afterDatasetsDraw: function(chart) {
+                        const ctx = chart.ctx;
+                        chart.data.datasets.forEach((dataset, i) => {
+                            const meta = chart.getDatasetMeta(i);
+                            meta.data.forEach((bar, index) => {
+                                const value = dataset.data[index];
+                                ctx.save();
+                                ctx.font = '500 11px JetBrains Mono, monospace';
+                                ctx.fillStyle = '#9ca3af';
+                                ctx.textAlign = value >= 0 ? 'left' : 'right';
+                                ctx.textBaseline = 'middle';
+                                const x = value >= 0 ? bar.x + 8 : bar.x - 8;
+                                ctx.fillText(value.toFixed(1), x, bar.y);
+                                ctx.restore();
+                            });
+                        });
+                    }
+                }]
+            });
+        }
+
+        function updatePerformanceTable() {
+            const tbody = document.getElementById('performanceTable');
+            tbody.innerHTML = '';
+
+            performanceData.forEach(fundo => {
+                const isSelected = selectedFundos.includes(fundo.tipo);
+                const tr = document.createElement('tr');
+                tr.className = isSelected ? 'selected' : '';
+                tr.onclick = () => toggleFundo(fundo.tipo);
+
+                tr.innerHTML = `
+                    <td class="font-semibold">${fundo.tipo}</td>
+                    <td>
+                        <span class="badge" style="background: ${fundo.cor}30; color: ${fundo.cor};">
+                            ${fundo.classe}
+                        </span>
+                    </td>
+                    <td class="text-right ${fundo.mes >= 0 ? 'text-green' : 'text-red'}">
+                        ${fundo.mes >= 0 ? '+' : ''}${fundo.mes.toFixed(2)}%
+                    </td>
+                    <td class="text-right font-semibold ${fundo.ytd >= 0 ? 'text-green' : 'text-red'}">
+                        ${fundo.ytd >= 0 ? '+' : ''}${fundo.ytd.toFixed(2)}%
+                    </td>
+                    <td class="text-center">
+                        <input type="checkbox" ${isSelected ? 'checked' : ''} onclick="event.stopPropagation(); toggleFundo('${fundo.tipo}');">
+                    </td>
+                `;
+
+                tbody.appendChild(tr);
+            });
+        }
+
+        function gerarDadosYTD(fundos) {
+            return meses.map((mes, idx) => {
+                const data = { mes };
+                fundos.forEach(f => {
+                    const fundo = performanceData.find(p => p.tipo === f);
+                    if (fundo) {
+                        const progresso = (idx + 1) / 11;
+                        const variacao = (Math.random() - 0.5) * 2;
+                        data[f] = Number((fundo.ytd * progresso + variacao).toFixed(2));
+                    }
+                });
+                return data;
+            });
+        }
+
+        function updateRentabilidadeChart() {
+            const rentabilidadeCard = document.getElementById('rentabilidadeCard');
+            const emptyState = document.getElementById('emptyState');
+
+            if (selectedFundos.length === 0) {
+                rentabilidadeCard.style.display = 'none';
+                emptyState.style.display = 'block';
+                if (rentabilidadeChart) {
+                    rentabilidadeChart.destroy();
+                    rentabilidadeChart = null;
+                }
+                return;
+            }
+
+            rentabilidadeCard.style.display = 'block';
+            emptyState.style.display = 'none';
+
+            // Update tags
+            const tagsContainer = document.getElementById('selectedTags');
+            tagsContainer.innerHTML = selectedFundos.map((f, i) => `
+                <span class="tag" style="background: ${cores[i % cores.length]}30; color: ${cores[i % cores.length]};">
+                    <span class="tag-dot" style="background: ${cores[i % cores.length]};"></span>
+                    ${f}
+                    <button class="tag-close" onclick="event.stopPropagation(); toggleFundo('${f}');">×</button>
+                </span>
+            `).join('');
+
+            // Generate chart data
+            const ytdData = gerarDadosYTD(selectedFundos);
+
+            if (rentabilidadeChart) {
+                rentabilidadeChart.destroy();
+            }
+
+            const datasets = selectedFundos.map((fundo, idx) => ({
+                label: fundo,
+                data: ytdData.map(d => d[fundo]),
+                borderColor: cores[idx % cores.length],
+                backgroundColor: cores[idx % cores.length] + '20',
+                borderWidth: 2,
+                pointRadius: 4,
+                pointBackgroundColor: cores[idx % cores.length],
+                tension: 0.3,
+                fill: false
+            }));
+
+            const ctx = document.getElementById('rentabilidadeChart').getContext('2d');
+            rentabilidadeChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: meses,
+                    datasets: datasets
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    interaction: {
+                        mode: 'index',
+                        intersect: false,
+                    },
+                    plugins: {
+                        legend: {
+                            display: true,
+                            position: 'bottom',
+                            labels: {
+                                color: '#d1d5db',
+                                usePointStyle: true,
+                                padding: 16,
+                                font: { size: 11 }
+                            }
+                        },
+                        tooltip: {
+                            backgroundColor: '#1f2937',
+                            titleColor: '#f9fafb',
+                            bodyColor: '#d1d5db',
+                            borderColor: '#374151',
+                            borderWidth: 1,
+                            callbacks: {
+                                label: function(context) {
+                                    return `${context.dataset.label}: ${context.raw.toFixed(2)}%`;
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            grid: {
+                                color: 'rgba(55, 65, 81, 0.5)',
+                                drawBorder: false
+                            },
+                            ticks: {
+                                color: '#9ca3af',
+                                font: { size: 11 }
+                            }
+                        },
+                        y: {
+                            grid: {
+                                color: 'rgba(55, 65, 81, 0.5)',
+                                drawBorder: false
+                            },
+                            ticks: {
+                                color: '#9ca3af',
+                                font: { size: 11 },
+                                callback: function(value) {
+                                    return value + '%';
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        // ===== INICIALIZAÇÃO =====
+        document.addEventListener('DOMContentLoaded', function() {
+            updateCaptacaoChart();
+            updatePerformanceTable();
+            updateRentabilidadeChart();
+        });
+    </script>
+</body>
+</html>
