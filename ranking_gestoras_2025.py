@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
 Gráficos de Ranking de Captação de Gestoras de Fundos - 2025 YTD
-Dados baseados em informações públicas da ANBIMA, Quantum Finance e fontes de mercado
-Outubro/Novembro 2025
+Dados baseados em informações públicas da ANBIMA
+Dezembro/2025
 """
 
 import matplotlib.pyplot as plt
@@ -77,7 +77,7 @@ def criar_grafico_barras(dados, titulo, arquivo, cor=AZUL_PRINCIPAL, prefixo_val
     ax.xaxis.grid(True, linestyle='--', alpha=0.3)
 
     # Adicionar nota de fonte
-    fig.text(0.99, 0.01, 'Fonte: ANBIMA / Quantum Finance - Dados de 2025 YTD',
+    fig.text(0.99, 0.01, 'Fonte: ANBIMA - Dados de 2025 YTD (Jan-Dez)',
              ha='right', va='bottom', fontsize=8, color='gray', style='italic')
 
     plt.tight_layout()
@@ -121,7 +121,7 @@ def criar_grafico_resgates(dados, titulo, arquivo):
 
     ax.xaxis.grid(True, linestyle='--', alpha=0.3)
 
-    fig.text(0.99, 0.01, 'Fonte: ANBIMA / Quantum Finance - Dados de 2025 YTD',
+    fig.text(0.99, 0.01, 'Fonte: ANBIMA - Dados de 2025 YTD (Jan-Dez)',
              ha='right', va='bottom', fontsize=8, color='gray', style='italic')
 
     plt.tight_layout()
@@ -132,159 +132,153 @@ def criar_grafico_resgates(dados, titulo, arquivo):
 
 
 # ============================================================================
-# DADOS - RANKING DE CAPTAÇÃO 2025 YTD
-# Baseado em dados públicos da ANBIMA, Quantum Finance e fontes de mercado
-# Período: Janeiro a Outubro/Novembro 2025
+# DADOS - RANKING DE CAPTAÇÃO 2025 YTD (Janeiro a Dezembro)
+# Baseado em dados oficiais da ANBIMA - Dezembro/2025
 # ============================================================================
 
 # 1. CAPTAÇÃO TOTAL - Top 25 Gestoras
-# Dados baseados em informações de mercado (BTG 1º, Guide 2º, Itaú 3º, Kanastra 4º, Sicredi 5º)
 captacao_total = [
-    ("BTG Pactual Asset", 166.5),
-    ("Guide Investimentos", 52.3),
-    ("Itaú Asset Management", 48.7),
-    ("Kanastra", 35.0),
-    ("BB Asset Management", 28.4),
-    ("Bradesco Asset", 24.8),
-    ("Sicredi Asset", 16.0),
-    ("XP Asset Management", 14.2),
-    ("Safra Asset", 12.8),
-    ("Santander Asset", 11.5),
-    ("Caixa Asset", 9.8),
-    ("BNP Paribas Asset", 8.6),
-    ("Kinea Investimentos", 7.4),
-    ("Credit Suisse Hedging Griffo", 6.9),
-    ("J.P. Morgan Asset", 6.2),
-    ("Absolute Investimentos", 5.8),
-    ("XP Vida e Previdência", 5.4),
-    ("SulAmérica Investimentos", 4.9),
-    ("BW Gestão de Investimentos", 4.5),
-    ("Modal Asset", 4.1),
-    ("Warren Asset", 3.8),
-    ("Órama Asset", 3.4),
-    ("Empiricus Gestão", 3.0),
-    ("Genoa Capital", 2.7),
-    ("Opportunity Asset", 2.4),
+    ("BTG Pactual Asset", 72.4),
+    ("Guide Investimentos", 60.6),
+    ("Itaú Asset Management", 33.7),
+    ("XP Asset Management", 18.4),
+    ("BW Gestão de Investimentos", 16.8),
+    ("Sicredi Asset", 16.5),
+    ("BRL DTVM", 10.4),
+    ("Bradesco Asset", 10.2),
+    ("Kanastra", 9.8),
+    ("Regia Capital", 9.4),
+    ("Dynamo Administração", 7.5),
+    ("JGP Gestão de Crédito", 6.3),
+    ("Vinland Capital", 6.2),
+    ("ARX Investimentos", 6.1),
+    ("Mapfre Investimentos", 5.9),
+    ("Guide Gestão de Recursos", 5.8),
+    ("TMF Brasil", 5.7),
+    ("Vert Gestora", 5.6),
+    ("Valora Investimentos", 5.4),
+    ("Absolute Investimentos", 5.2),
+    ("Porto Seguro Investimentos", 4.9),
+    ("Sicoob DTVM", 4.6),
+    ("Investcoop Asset", 4.4),
+    ("Blue Solutions", 4.3),
+    ("North Sea Capital", 4.3),
 ]
 
 # 2. CAPTAÇÃO EM RENDA FIXA - Top 25 Gestoras
-# Renda fixa liderou captações em 2025 (R$ 181 bilhões até outubro)
 captacao_renda_fixa = [
-    ("Itaú Asset Management", 76.4),
-    ("BB Asset Management", 48.2),
-    ("Bradesco Asset", 32.5),
-    ("BTG Pactual Asset", 28.7),
-    ("Safra Asset", 18.4),
-    ("Santander Asset", 15.2),
-    ("Caixa Asset", 12.8),
-    ("Sicredi Asset", 11.5),
-    ("XP Asset Management", 9.8),
-    ("BNP Paribas Asset", 8.4),
-    ("Kinea Investimentos", 7.2),
-    ("Credit Suisse Hedging Griffo", 6.5),
-    ("SulAmérica Investimentos", 5.8),
-    ("J.P. Morgan Asset", 5.2),
-    ("Absolute Investimentos", 4.6),
-    ("XP Vida e Previdência", 4.2),
-    ("BW Gestão de Investimentos", 3.8),
-    ("Modal Asset", 3.4),
-    ("Warren Asset", 3.0),
-    ("Órama Asset", 2.7),
-    ("Daycoval Asset", 2.4),
-    ("Guide Investimentos", 2.2),
-    ("Inter Asset", 2.0),
-    ("Plural Asset", 1.8),
-    ("Nu Asset Management", 1.6),
+    ("Guide Investimentos", 39.7),
+    ("Bradesco Asset", 22.8),
+    ("BTG Pactual Asset", 17.3),
+    ("Sicredi Asset", 14.7),
+    ("Itaú Asset Management", 11.8),
+    ("Absolute Investimentos", 10.9),
+    ("Guide Gestão de Recursos", 6.9),
+    ("Petros", 6.8),
+    ("Mapfre Investimentos", 6.8),
+    ("Porto Seguro Investimentos", 5.4),
+    ("Vinland Capital", 5.2),
+    ("Regia Capital", 4.6),
+    ("Kinea Investimentos", 4.6),
+    ("Funcef", 4.3),
+    ("ARX Investimentos", 4.2),
+    ("Sicoob DTVM", 4.2),
+    ("Investcoop Asset", 4.1),
+    ("Legacy Capital", 3.1),
+    ("Tivio Capital", 2.9),
+    ("Sparta", 2.7),
+    ("Santander Asset", 2.6),
+    ("BNB", 2.6),
+    ("Icatu Vanguarda", 2.6),
+    ("Occam Brasil", 2.3),
+    ("Caixa Asset", 2.2),
 ]
 
 # 3. CAPTAÇÃO EM MULTIMERCADOS - Top 25 Gestoras
-# Categoria teve captação negativa geral, mas algumas gestoras captaram
 captacao_multimercados = [
-    ("BTG Pactual Asset", 8.5),
-    ("SPX Capital", 4.2),
-    ("Absolute Investimentos", 3.8),
-    ("Verde Asset Management", 3.2),
-    ("Kapitalo Investimentos", 2.9),
-    ("Legacy Capital", 2.6),
-    ("Vinland Capital", 2.3),
-    ("Garde Asset", 2.0),
-    ("Novus Capital", 1.8),
-    ("Giant Steps Capital", 1.6),
-    ("Ibiuna Investimentos", 1.4),
-    ("Adam Capital", 1.2),
-    ("Paineiras Investimentos", 1.0),
-    ("Gavea Investimentos", 0.9),
-    ("Canvas Capital", 0.8),
-    ("Occam Brasil", 0.7),
-    ("Claritas Investimentos", 0.6),
-    ("Bahia Asset", 0.55),
-    ("Truxt Investimentos", 0.5),
-    ("Genoa Capital", 0.45),
-    ("Vista Capital", 0.4),
-    ("Mar Asset", 0.35),
-    ("Pátria Investimentos", 0.3),
-    ("Pragma Gestão", 0.28),
-    ("Persevera Asset", 0.25),
+    ("XP Asset Management", 14.5),
+    ("Guide Investimentos", 7.5),
+    ("BW Gestão de Investimentos", 7.3),
+    ("Itaú Asset Management", 5.4),
+    ("Bradesco Asset", 5.0),
+    ("Banco Citibank", 4.3),
+    ("BTG Pactual Asset", 3.6),
+    ("We Capital", 3.3),
+    ("Galapagos Capital", 3.1),
+    ("Redwood Administração", 2.7),
+    ("North Sea Capital", 2.1),
+    ("JGP Gestão de Crédito", 2.0),
+    ("Trustee DTVM", 1.7),
+    ("Blue Solutions", 1.6),
+    ("Lumina Capital", 1.5),
+    ("Funpresp Jud", 1.5),
+    ("Fapes", 1.4),
+    ("DG Administração", 1.4),
+    ("Asarock Asset", 1.3),
+    ("O3 Gestão de Recursos", 1.2),
+    ("H2 Kapital", 1.2),
+    ("Libertas Asset", 1.0),
+    ("Opportunity Asset", 0.9),
+    ("ASA", 0.9),
+    ("America P.E.", 0.9),
 ]
 
 # 4. CAPTAÇÃO EM AÇÕES - Top 25 Gestoras
-# Categoria teve captação negativa geral (-R$ 53 bi), mas algumas gestoras captaram
 captacao_acoes = [
-    ("Jazz Capital", 2.8),
-    ("Opportunity Asset", 2.4),
-    ("Alaska Investimentos", 2.1),
-    ("Dynamo Administração", 1.9),
-    ("Atmos Capital", 1.7),
-    ("Bogari Capital", 1.5),
-    ("Sharp Capital", 1.3),
-    ("Tempo Capital", 1.1),
-    ("Studio Investimentos", 0.95),
-    ("Constellation Asset", 0.85),
-    ("Brasil Capital", 0.75),
-    ("Indie Capital", 0.68),
-    ("Squadra Investimentos", 0.62),
-    ("Velt Partners", 0.55),
-    ("Mauá Capital", 0.48),
-    ("NCH Capital", 0.42),
-    ("Norte Asset", 0.38),
-    ("Leblon Equities", 0.34),
-    ("Pacifico Gestão", 0.30),
-    ("Polo Capital", 0.27),
-    ("Trigono Capital", 0.24),
-    ("Real Investor", 0.21),
-    ("Trígono Capital", 0.19),
-    ("Moat Capital", 0.17),
-    ("Ártica Asset", 0.15),
+    ("BW Gestão de Investimentos", 9.5),
+    ("Dynamo Administração", 7.6),
+    ("Nova Futura Gestora", 2.6),
+    ("Guide Investimentos", 1.6),
+    ("O3 Gestão de Recursos", 1.4),
+    ("VGR Gestão de Recursos", 1.1),
+    ("Macam Asset", 0.9),
+    ("Blue Solutions", 0.9),
+    ("Perenne Investimentos", 0.8),
+    ("JGP Equities", 0.7),
+    ("Ibiuna Investimentos", 0.7),
+    ("UV Gestora", 0.6),
+    ("Turim 21 Investimentos", 0.5),
+    ("Luxor Investimentos", 0.5),
+    ("Taboaco Nieckele", 0.4),
+    ("WHG Capital", 0.4),
+    ("Alpha Key Capital", 0.4),
+    ("WHG Asset Management", 0.4),
+    ("TB Capital", 0.3),
+    ("Lakewood Gestão", 0.3),
+    ("Bayes Capital", 0.3),
+    ("Latache Gestão", 0.3),
+    ("Portofino Gestão", 0.2),
+    ("Mongeral Aegon RV", 0.2),
+    ("Brainvest", 0.2),
 ]
 
 # 5. MAIORES RESGATES - Top 25 Gestoras
-# Multimercados e ações lideraram resgates em 2025
 maiores_resgates = [
-    ("Itaú Asset (Multimercado)", -18.5),
-    ("Bradesco Asset (Multimercado)", -15.2),
-    ("BB Asset (Multimercado)", -12.8),
-    ("Kinea Investimentos", -11.4),
-    ("Caixa Asset", -9.8),
-    ("XP Asset (Ações)", -8.6),
-    ("BTG Pactual (Multimercado)", -7.9),
-    ("Santander Asset (MM)", -7.2),
-    ("Verde Asset (Macro)", -6.5),
-    ("SPX Capital", -5.8),
-    ("Kapitalo Investimentos", -5.2),
-    ("Legacy Capital", -4.8),
-    ("Adam Capital", -4.4),
-    ("Ibiuna Investimentos", -4.0),
-    ("JGP Asset", -3.7),
-    ("ARX Investimentos", -3.4),
-    ("Safra Asset (Ações)", -3.1),
-    ("BNP Paribas (Ações)", -2.8),
-    ("XP Vida e Previdência", -2.5),
-    ("AZ Quest", -2.3),
-    ("Occam Brasil", -2.1),
-    ("Bahia Asset", -1.9),
-    ("Claritas Investimentos", -1.7),
-    ("Vinland Capital", -1.5),
-    ("Gavea Investimentos", -1.3),
+    ("BB Asset Management", -121.5),
+    ("Safra Asset", -68.2),
+    ("Fundação Cesp", -22.7),
+    ("Credit Suisse Hedging Griffo", -17.5),
+    ("Reag Investimentos", -10.3),
+    ("Plural", -7.9),
+    ("BNP Paribas Asset", -7.9),
+    ("Capitânia Investimentos", -6.2),
+    ("Gávea Investimentos", -5.8),
+    ("Verde Asset Management", -5.7),
+    ("SPX Capital", -5.0),
+    ("Santander Asset", -4.9),
+    ("JGP Gestão de Recursos", -4.1),
+    ("Clave Gestora", -3.7),
+    ("Ibiuna Investimentos", -3.6),
+    ("Lanx Capital", -3.4),
+    ("Kinea Investimentos", -3.3),
+    ("Eurovest Asset", -3.2),
+    ("Pragma", -3.1),
+    ("Península Patrimonial", -3.1),
+    ("Legacy Capital", -3.0),
+    ("Principal Asset", -3.0),
+    ("Sueste Capital", -2.9),
+    ("AZ Quest Investimentos", -2.8),
+    ("Prisma Capital", -2.8),
 ]
 
 # ============================================================================
@@ -298,35 +292,35 @@ print("="*60 + "\n")
 # 1. Captação Total
 criar_grafico_barras(
     captacao_total,
-    "Ranking de Captação Total - Top 25 Gestoras\n2025 YTD (Jan-Out)",
+    "Ranking de Captação Total - Top 25 Gestoras\n2025 YTD (Jan-Dez)",
     "01_captacao_total_2025.png"
 )
 
 # 2. Captação em Renda Fixa
 criar_grafico_barras(
     captacao_renda_fixa,
-    "Ranking de Captação em Renda Fixa - Top 25 Gestoras\n2025 YTD (Jan-Out)",
+    "Ranking de Captação em Renda Fixa - Top 25 Gestoras\n2025 YTD (Jan-Dez)",
     "02_captacao_renda_fixa_2025.png"
 )
 
 # 3. Captação em Multimercados
 criar_grafico_barras(
     captacao_multimercados,
-    "Ranking de Captação em Multimercados - Top 25 Gestoras\n2025 YTD (Jan-Out)",
+    "Ranking de Captação em Multimercados - Top 25 Gestoras\n2025 YTD (Jan-Dez)",
     "03_captacao_multimercados_2025.png"
 )
 
 # 4. Captação em Ações
 criar_grafico_barras(
     captacao_acoes,
-    "Ranking de Captação em Ações - Top 25 Gestoras\n2025 YTD (Jan-Out)",
+    "Ranking de Captação em Ações - Top 25 Gestoras\n2025 YTD (Jan-Dez)",
     "04_captacao_acoes_2025.png"
 )
 
 # 5. Maiores Resgates
 criar_grafico_resgates(
     maiores_resgates,
-    "Ranking de Maiores Resgates - Top 25 Gestoras\n2025 YTD (Jan-Out)",
+    "Ranking de Maiores Resgates - Top 25 Gestoras\n2025 YTD (Jan-Dez)",
     "05_maiores_resgates_2025.png"
 )
 
